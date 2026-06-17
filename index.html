@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imagos Plastic Surgery — The Art of Transformation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg: #000000;
+            --surface: #080808;
+            --surface-light: #111111;
+            --border: rgba(212, 175, 55, 0.12);
+            --border-bright: rgba(212, 175, 55, 0.3);
+            --text: #FBFBFA;
+            --muted: #A0A0A0;
+            --accent: #D4AF37;
+            --accent-glow: rgba(212, 175, 55, 0.15);
+            --radius-lg: 32px;
+            --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin-inline: auto;
+            padding-inline: 24px;
+        }
+
+        /* NAVBAR */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding-block: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-inline: 24px;
+        }
+
+        .nav__logo {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav__logo span {
+            color: var(--accent);
+        }
+
+        .nav__controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .lang-switch {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 100px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s var(--ease-premium);
+        }
+
+        .lang-switch:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .nav__cta {
+            padding: 10px 24px;
+            background: var(--accent);
+            color: #000;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 100px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s var(--ease-premium);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100svh;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 60px;
+            padding-top: 140px;
+        }
+
+        .hero__copy {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            width: fit-content;
+        }
+
+        .hero__badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        .hero__badge-text {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .hero__headline {
+            font-family: var(--font-display);
+            font-size: clamp(42px, 6vw, 88px);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .hero__headline em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero__sub {
+            font-size: 20px;
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 540px;
+            font-weight: 300;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            padding: 18px 36px;
+            background: var(--accent);
+            color: #000;
+            font-weight: 700;
+            border-radius: 100px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.4s var(--ease-premium);
+            display: inline-block;
+        }
+
+        .btn-ghost {
+            padding: 18px 36px;
+            color: var(--text);
+            border-radius: 100px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: all 0.3s var(--ease-premium);
+            display: inline-block;
+        }
+
+        /* CHAT MOCKUP */
+        .hero__mockup {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .chat-window {
+            width: 100%;
+            max-width: 360px;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 50px 120px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+        }
+
+        .chat-name {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .chat-status {
+            font-size: 11px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .chat-body {
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-height: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .msg {
+            display: flex;
+            gap: 12px;
+            animation: msgIn 0.6s var(--ease-premium) both;
+        }
+
+        .msg--user {
+            flex-direction: row-reverse;
+        }
+
+        .msg__bubble {
+            padding: 14px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            line-height: 1.5;
+            max-width: 80%;
+        }
+
+        .msg--user .msg__bubble {
+            background: var(--surface-light);
+            color: #ddd;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg--bot .msg__bubble {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input-mock {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding-block: 120px;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 54px);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-sub {
+            font-size: 18px;
+            color: var(--muted);
+            text-align: center;
+            max-width: 700px;
+            margin: -30px auto 60px;
+            font-weight: 300;
+        }
+
+        /* GALLERY LUXURY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 450px;
+            border-radius: var(--radius-lg);
+            background-size: cover;
+            background-position: center;
+            border: 1px solid var(--border);
+            transition: all 0.6s var(--ease-premium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            border-color: var(--accent);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+        }
+
+        /* BENTO */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .bento__card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: all 0.4s var(--ease- //premium);
+            }
+
+            .bento__card:hover {
+                border-color: var(--accent); transform: translateY(-5px);
+            }
+
+            .bento__card--main {
+                grid-column: span 2;
+            }
+
+            .bento__rubro {
+                color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
+            }
+
+            .bento__title {
+                font-family: var(--font-display); font-size: 24px;
+            }
+
+            .bento__desc {
+                color: var(--muted); font-size: 15px; font-weight: 300;
+            }
+
+            /* PROCESS STEPS */
+            .process {
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-top: 60px;
+            }
+
+            .step {
+                display: flex; flex-direction: column; gap: 20px;
+            }
+
+            .step__num {
+                font-family: var(--font-display); font-size: 40px; color: var(--accent); opacity: 0.5;
+            }
+
+            .step__title {
+                font-family: var(--font-display); font-size: 22px; margin-bottom: 10px;
+            }
+
+            .step__desc {
+                color: var(--muted); font-size: 15px;
+            }
+
+            /* SOCIAL PROOF */
+            .social-proof {
+                padding-block: 100px; border-top: 1px solid var(--border); text-align: center; background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            }
+
+            .verified-badge {
+                display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; margin-bottom: 15px;
+            }
+
+            .widget-container {
+                width: 100%; max-width: 1000px; margin: 0 auto; padding: 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: var(--radius-lg); backdrop-filter: blur(10px);
+            }
+
+            .cta-final__box {
+                background: var(--surface); border: 1px solid var(--border); border-radius: 60px; padding: 100px 40px; text-align: center; position: relative; overflow: hidden;
+            }
+
+            .cta-final__title {
+                font-family: var(--font-display); font-size: clamp(32px, 5vw, 64px); margin-bottom: 30px;
+            }
+
+            .footer {
+                padding-block: 40px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); text-transform: uppercase;
+            }
+
+            @keyframes pulse {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.4;
+                }
+            }
+
+            @keyframes msgIn {
+                from {
+                    opacity: 0; transform: translateY(15px);
+                }
+
+                to {
+                    opacity: 1; transform: translateY(0);
+                }
+            }
+
+            @media (max-width: 900px) {
+                .hero {
+                    grid-template-columns: 1fr; text-align: center;
+                }
+
+                .hero__copy {
+                    align-items: center;
+                }
+
+                .hero__actions {
+                    justify-content: center;
+                }
+
+                .bento {
+                    grid-template-columns: 1fr;
+                }
+
+                .bento__card--main {
+                    grid-column: span 1;
+                }
+            }
+    </style>
+</head>
+
+<body>
+
+    <nav class="nav">
+        <div class="nav__inner">
+            <a href="/" class="nav__logo">IMAGOS<span>.</span></a>
+            <div class="nav__controls">
+                <button class="lang-switch" id="langToggle">EN</button>
+                <a href="#contacto" class="nav__cta" data-i18n="nav_cta">Consultoría Privada</a>
+            </div>
+    </nav>
+
+    <section class="hero container">
+        <div class="hero__copy">
+            <div class="hero__badge">
+                <span class="hero__badge-dot"></span>
+                <span class="hero__badge-text" data-i18n="hero_badge">Excelencia en Cirugía Plástica en Miami</span>
+            </div>
+            <h1 class="hero__headline">
+                <span data-i18n="hero_title_1">El Arte de la</span><br>
+                <em data-i18n="hero_title_2">Transformación.</em>
+            </h1>
+            <p class="hero__sub" data-i18n="hero_sub">Diseñamos la versión más sofisticada de tu cuerpo. Donde la
+                precisión médica se encuentra con el esteticismo absoluto.</p>
+            <div class="hero__actions">
+                <a href="#contacto" class="btn-primary" data-i18n="btn_primary">Iniciar mi Camino</a>
+                <a href="#servicios" class="btn-ghost" data-i18n="btn_ghost">Explorar Servicios</a>
+            </div>
+        </div>
+
+        <div class="hero__mockup">
+            <div class="chat-window">
+                <div class="chat-header">
+                    <div class="chat-avatar">✨</div>
+                    <div class="chat-meta">
+                        <div class="chat-name" data-i18n="chat_name">Concierge de Imagos</div>
+                        <div class="chat-status" data-i18n="chat_status">Acceso Exclusivo</div>
+                    </div>
+                </div>
+                <div class="chat-body" id="chat-body"></div>
+                <div class="chat-footer">
+                    <div class="chat-input-mock" data-i18n="chat_input">Pregunte sobre su transformación...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container">
+        <h2 class="section-title" data-i18n="gal_title">La Galería del Cambio</h2>
+        <div class="gallery">
+            <!-- Imágenes de lujo vía Unsplash para llenar la web -->
+            <div class="gallery-item"
+                style="background-image: url('https://images.unsplash.com/photo-1519415517314-8a388ae26f3f?auto=format&fit=crop&w=600&q=80')">
+            </div>
+            <div class="gallery-item"
+                style="background-image: url('https://images.unsplash.com/photo-1512676830061-722475508b3d?auto=format&fit=crop&w=600&q=80')">
+            </div>
+            <div class="gallery-item"
+                style="background-image: url('https://images.unsplash.com/photo-1516549655169-df8ed7bac9ed?auto=format&fit=crop&w=600&q=80')">
+            </div>
+        </div>
+    </section>
+
+    <section class="rubros container" id="servicios">
+        <header class="rubros__header">
+            <span class="eyebrow" data-i18n="expert_label">Especialidades</span>
+            <h2 class="section-title" data-i18n="expert_title">Dominando la Forma<br>de la Belleza Humana.</h2>
+            <p class="section-sub" data-i18n="expert_sub">Nuestras intervenciones no son solo cirugías; son piezas de
+                arte diseñadas para armonizar tu anatomía con tu esencia.</p>
+        </header>
+
+        <div class="bento">
+            <a href="#" class="bento__card bento__card--main">
+                <span class="bento__icon">💎</span>
+                <div class="bento__content">
+                    <span class="bento__rubro" data-i18n="card1_rubro">Procedimiento Signature</span>
+                    <h3 class="bento__title" data-i18n="card1_title">Esculpir Corporal de Alta Definición</h3>
+                    <p class="bento__desc" data-i18n="card1_desc">Combinamos Lipo 360 y BBL para crear curvas
+                        arquitectónicas y naturales.</p>
+                    <div class="bento__tags">
+                        <span class="bento__tag">BBL</span><span class="bento__tag">Lipo 360</span><span
+                            class="bento__tag">Symmetry</span>
+                    </div>
+                </div>
+                <span class="bento__link" data-i18n="card1_link">Descubrir el Arte →</span>
+            </a>
+
+            <a href="#" class="bento__card bento__card--side">
+                <span class="bento__icon">✨</span>
+                <div class="bento__content">
+                    <span class="bento__rubro" data-i18n="card2_rubro">Armonía Facial</span>
+                    <h3 class="bento__title" data-i18n="card2_title">Perfección del Rostro</h3>
+                    <p class="bento__desc" data-i18n="card2_desc">Rinoplastia y rejuvenecimiento facial para una mirada
+                        poderosa.</p>
+                    <div class="bento__tags">
+                        <span class="bento__tag">Rhinoplasty</span><span class="bento__tag">Facelift</span>
+                    </div>
+                </div>
+                <span class="bento__link" data-i18n="card2_link">Ver Resultados →</span>
+            </a>
+
+            <a href="#" class="bento__card bento__card--side">
+                <span class="bento__icon">🕊️</span>
+                <div class="bento__content">
+                    <span class="bento__rubro" data-i18n="card3_rubro">Restauración</span>
+                    <h3 class="bento__title" data-i18n="card3_title">Mommy Makeover</h3>
+                    <p class="bento__desc" data-i18n="card3_desc">Recuperá tu confianza con la combinación perfecta de
+                        mamas y abdomen.</p>
+                    <div class="bento__tags">
+                        <span class="bento__tag">Tummy Tuck</span><span class="bento__tag">Breast Lift</span>
+                    </div>
+                </div>
+                <span class="bento__link" data-i18n="card3_link">Ver Resultados →</span>
+            </a>
+
+            <a href="#contacto" class="bento__card bento__card--side" style="background: var(--accent); color: #000;">
+                <span class="bento__rubro" style="color: rgba(0,0,0,0.6)" data-i18n="card4_rubro">Exclusivo</span>
+                <h3 class="bento__title" style="color: #000" data-i18n="card4_title">¿Lista para tu<br>Transformación?
+                </h3>
+                <p class="bento__desc" style="color: rgba(0,0,0,0.8)" data-i18n="card4_desc">Agenda una consulta privada
+                    con nuestros cirujanos certificados.</p>
+                <div
+                    style="margin-top: auto; width: 48px; height: 48px; background: #000; color: var(--accent); border-radius: 50%; display: grid; place-items: center; font-weight: 800;">
+                    →</div>
+            </a>
+        </div>
+    </section>
+
+    <section class="section container">
+        <h2 class="section-title" data-i18n="process_title">El Camino a la Perfección</h2>
+        <div class="process">
+            <div class="step">
+                <span class="step__num">01</span>
+                <h3 class="step__title" data-i18n="step1_t">Consulta Privada</h3>
+                <p class="step__desc" data-i18n="step1_d">Evaluación detallada de tu anatomía y definición de objetivos
+                    estéticos.</p>
+            </div>
+            <div class="step">
+                <span class="step__num">02</span>
+                <h3 class="step__title" data-i18n="step2_t">Plan Maestro</h3>
+                <p class="step__desc" data-i18n="step2_d">Diseño personalizado de la intervención utilizando tecnología
+                    de vanguardia.</p>
+            </div>
+            <div class="step">
+                <span class="step__num">03</span>
+                <h3 class="step__title" data-i18n="step3_t">Transformación</h3>
+                <p class="step__desc" data-i18n="step3_d">Ejecución quirúrgica en instalaciones de máxima seguridad y
+                    confort.</p>
+            </div>
+            <div class="step">
+                <span class="step__num">04</span>
+                <h3 class="step__title" data-i18n="step4_t">Cuidado Élite</h>
+                    <p class="step__desc" data-i18n="step4_d">Seguimiento post-operatorio exhaustivo para garantizar
+                        resultados óptimos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="social-proof">
+        <div class="container">
+            <div class="social-proof__header">
+                <div class="verified-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span data-i18n="proof_badge">Experiencias Verificadas de Pacientes</span>
+                </div>
+                <h2 class="social-proof__title" data-i18n="proof_title">Resultados Reales. Confianza Absoluta.</h2>
+            </div>
+            <div class="widget-container">
+                <div style="text-align: center; padding: 40px; color: var(--muted); font-style: italic;">
+                    [ Integrated RealSelf & Google Reviews Feed ]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-final container" id="contacto" style="padding-block: 120px;">
+        <div class="cta-final__box">
+            <div class="cta-final__content">
+                <span class="eyebrow" data-i18n="cta_label">Consultoría Privada</span>
+                <h2 class="cta-final__title" data-i18n="cta_title">Eleva tu esencia.</h2>
+                <p class="section-sub" style="margin: 0 auto 40px; text-align: center;" data-i18n="cta_sub">Súmate a la
+                    élite de pacientes que han transformado su vida con nosotros.</p>
+                <a href="#" class="btn-primary" style="padding: 20px 50px; font-size: 16px;"
+                    data-i18n="cta_btn">Solicitar Invitación</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer container">
+        <a href="/" class="nav__logo">IMAGOS<span>.</span></a>
+        <span data-i18n="footer_copy">© 2026 — Estética de Alta Gama Miami</span>
+        <a href="#" style="color: var(--accent); text-decoration: none" data-i18n="footer_link">Concierge →</a>
+    </footer>
+
+    <script>
+        /* ============================================================
+           SISTEMA DE TRADUCCIÓN BILINGÜE
+           ============================================================ */
+        const translations = {
+            es: {
+                nav_cta: "Consultoría Privada",
+                hero_badge: "Excelencia en Cirugía Plástica en Miami",
+                hero_title_1: "El Arte de la",
+                hero_title_2: "Transformación.",
+                hero_sub: "Diseñamos la versión más sofisticada de tu cuerpo. Donde la precisión médica se encuentra con el esteticismo absoluto.",
+                btn_primary: "Iniciar mi Camino",
+                btn_ghost: "Explorar Servicios",
+                chat_name: "Concierge de Imagos",
+                chat_status: "Acceso Exclusivo",
+                chat_input: "Pregunte sobre su transformación...",
+                proof_badge: "Experiencias Verificadas de Pacientes",
+                proof_title: "Resultados Reales. Confianza Absoluta.",
+                expert_label: "Especialidades",
+                expert_title: "Dominando la Forma<br>de la Belleza Humana.",
+                expert_sub: "Nuestras intervenciones no son solo cirugías; son piezas de arte diseñadas para armonizar tu anatomía con tu esencia.",
+                card1_rubro: "Procedimiento Signature",
+                card1_title: "Esculpir Corporal de Alta Definición",
+                card1_desc: "Combinamos Lipo 360 y BBL para crear curvas arquitectónicas y naturales.",
+                card1_link: "Descubrir el Arte →",
+                card2_rubro: "Armonía Facial",
+                card2_title: "Perfección del Rostro",
+                card2_desc: "Rinoplastia y rejuvenecimiento facial para una mirada poderosa.",
+                card2_link: "Ver Resultados →",
+                card3_rubro: "Restauración",
+                card3_title: "Mommy Makeover",
+                card3_desc: "Recuperá tu confianza con la combinación perfecta de mamas y abdomen.",
+                card3_link: "Ver Resultados →",
+                card4_rubro: "Exclusivo",
+                card4_title: "¿Lista para tu<br>Transformación?",
+                card4_desc: "Agenda una consulta privada con nuestros cirujanos certificados en Miami.",
+                gal_title: "La Galería del Cambio",
+                process_title: "El Camino a la Perfección",
+                step1_t: "Consulta Privada", step1_d: "Evaluación detallada de tu anatomía y definición de objetivos estéticos.",
+                step2_t: "Plan Maestro", step2_d: "Diseño personalizado de la intervención utilizando tecnología de vanguardia.",
+                step3_t: "Transformación", step3_d: "Ejecución quirúrgica en instalaciones de máxima seguridad y confort.",
+                step4_t: "Cuidado Élite", step4_d: "Seguimiento post-operatorio exhaustivo para garantizar resultados óptimos.",
+                cta_label: "Consultoría Privada",
+                cta_title: "Eleva tu esencia.",
+                cta_sub: "Súmate a la élite de pacientes que han transformado su vida con nosotros.",
+                cta_btn: "Solicitar Invitación",
+                footer_copy: "© 2026 — Estética de Alta Gama Miami",
+                footer_link: "Concierge →"
+            },
+            en: {
+                nav_cta: "Private Consultation",
+                hero_badge: "Premier Plastic Surgery in Miami",
+                hero_title_1: "The Art of",
+                hero_title_2: "Transformation.",
+                hero_sub: "Designing the most sophisticated version of your body. Where medical precision meets absolute aestheticism.",
+                btn_primary: "Begin Your Journey",
+                btn_ghost: "Explore Services",
+                chat_name: "Imagos Concierge",
+                chat_status: "Exclusive Access",
+                chat_input: "Ask about your transformation...",
+                proof_badge: "Verified Patient Experiences",
+                proof_title: "Real Results. Absolute Confidence.",
+                expert_label: "Specialties",
+                expert_title: "Mastering the Shape<br>of Human Beauty.",
+                expert_sub: "Our interventions are not just surgeries; they are pieces of art designed to harmonize your anatomy with your essence.",
+                card1_rubro: "Signature Procedure",
+                card1_title: "High-Definition Body Sculpting",
+                card1_desc: "Combining Lipo 360 and BBL to create architectural and natural curves.",
+                card1_link: "Discover the Art →",
+                card2_rubro: "Facial Harmony",
+                card2_title: "Facial Perfection",
+                card2_desc: "Rhinoplasty and facial rejuvenation for a powerful and sophisticated look.",
+                card2_link: "View Results →",
+                card3_rubro: "Restoration",
+                card3_title: "Mommy Makeover",
+                card3_desc: "Restore your confidence and body with the perfect combination of breasts and abdomen.",
+                card3_link: "View Results →",
+                card4_rubro: "Exclusive",
+                card4_title: "Ready for your<br>Transformation?",
+                card4_desc: "Schedule a private consultation with our board-certified surgeons in Miami.",
+                gal_title: "The Gallery of Change",
+                process_title: "The Path to Perfection",
+                step1_t: "Private Consultation", step1_d: "Detailed evaluation of your anatomy and definition of aesthetic goals.",
+                step2_t: "Master Plan", step2_d: "Personalized design of the intervention using cutting-edge technology.",
+                step3_t: "Transformation", step3_d: "Surgical execution in maximum security and comfort facilities.",
+                step4_t: "Elite Care", step4_d: "Exhaustive post-operative follow-up to ensure optimal results.",
+                cta_label: "Private Consultation",
+                cta_title: "Elevate your essence.",
+                cta_sub: "Join the elite of patients who have transformed their lives with us.",
+                cta_btn: "Request Invitation",
+                footer_copy: "© 2026 — High-End Aesthetics Miami",
+                footer_link: "Concierge →"
+            }
+        };
+
+        let currentLang = localStorage.getItem('pref_lang') || 'es';
+
+        function updateContent() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.innerHTML = translations[currentLang][key];
+            });
+            document.getElementById('langToggle').innerText = currentLang === 'es' ? 'EN' : 'ES';
+        }
+
+        document.getElementById('langToggle').addEventListener('click', () => {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            localStorage.setItem('pref_lang', currentLang);
+            updateContent();
+        });
+
+        // --- ANIMACIÓN DEL CONCIERGE ---
+        (function () {
+            const chatBody = document.getElementById('chat-body');
+            const messages = {
+                es: [
+                    { from: 'user', text: 'Hola, me interesa el Mommy Makeover.' },
+                    { from: 'bot', text: 'Bienvenida a Imagos. Nuestro Mommy Makeover es una experiencia a medida que combina abdomen y busto. ¿Le gustaría conocer los resultados?' },
+                    { from: 'user', text: 'Sí, ¿ofrecen consultas virtuales?' },
+                    { from: 'bot', text: 'Absolutamente. Brindamos evaluaciones virtuales de alta resolución para coordinar todo antes de su llegada a Miami.' },
+                ],
+                en: [
+                    { from: 'user', text: 'Hello, I am interested in the Mommy Makeover.' },
+                    { from: 'bot', text: 'Welcome to Imagos. Our Mommy Makeover is a bespoke experience combining abdomen and breast. Would you like to see our gallery?' },
+                    { from: 'user', text: 'Yes, do you offer virtual consultations?' },
+                    { from: 'bot', text: 'Absolutely. We provide high-definition virtual assessments to coordinate everything before your arrival in Miami.' },
+                ]
+            };
+
+            let index = 0;
+            function appendMessage(msg) {
+                const wrapper = document.createElement('div');
+                wrapper.className = `msg msg--${msg.from}`;
+                const bubble = document.createElement('div');
+                bubble.className = 'msg__bubble';
+                bubble.textContent = msg.text;
+                wrapper.appendChild(bubble);
+                chatBody.appendChild(wrapper);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+            function playNext() {
+                const langMsgs = messages[currentLang];
+                if (index >= langMsgs.length) {
+                    setTimeout(() => { chatBody.innerHTML = ''; index = 0; playNext(); }, 5000);
+                    return;
+                }
+                appendMessage(langMsgs[index++]);
+                setTimeout(playNext, index % 2 === 0 ? 2000 : 3000);
+            }
+            setTimeout(playNext, 1000);
+        })();
+
+        document.querySelectorAll('.bento__card').forEach(card => {
+            card.onmousemove = e => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', `${x}%`);
+                card.style.setProperty('--mouse-y', `${y}%`);
+            };
+        });
+
+        updateContent();
+    </script>
+</body>
+
+</html>
